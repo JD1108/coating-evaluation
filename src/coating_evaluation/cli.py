@@ -23,6 +23,7 @@ def main():
     parser.add_argument('--plot',action="store_true",help="Activate Plot Output")
     parser.add_argument('--ref',nargs="?",const=True,default=False,help="Add a reference to the Plots")
     parser.add_argument('-a','--all',action="store_true",help="Activate all Outputs")
+    parser.add_argument('--scale',type=int,help="Scaling Factor for Blur, Threshold and Morphology")
 
     args = parser.parse_args()
 
@@ -121,6 +122,11 @@ def main():
                 raise ValueError(f"Resolution for {k} is not a number")
             resolution[k]=v
 
+
+    # Set scaling factor
+    scale=1
+    if args.scale:
+        scale=args.scale
 
     #Calculation for all images
     for img_path in img_list:

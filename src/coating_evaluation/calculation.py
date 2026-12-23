@@ -7,27 +7,29 @@ from skimage.morphology import skeletonize
 from scipy.stats import trim_mean
 
 
-def edges_and_areas(gray:np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+def edges_and_areas(gray:np.ndarray,scale:int) -> tuple[np.ndarray, np.ndarray]:
     """
         Extract Coating and the edges from a grayscale image
     """
+    sizes = [3 * scale, 401 * scale, 4 * scale]
+    sizes = [x + 1 if x % 2 == 0 else x for x in sizes]
     # Gaussion blur, which reduces single pixel holes. Bigger kernel will bring less distortion, but also less resolution.
-    blur = cv2.GaussianBlur(gray,(3,3),0)
+    blur = cv2.GaussianBlur(gray,(sizes[0],sizes[0]),0)
     # Create black and white images, Pictures with high difference in brightness may need smaller blocks.
-    th=cv2.adaptiveThreshold(blur,255,cv2.ADAPTIVE_THRESH_GAUSSIAN_C,cv2.THRESH_BINARY,401,-18)
+    th=cv2.adaptiveThreshold(blur,255,cv2.ADAPTIVE_THRESH_GAUSSIAN_C,cv2.THRESH_BINARY,sizes[1],-18)
     # Since there are only two Values, the thresholds have no effect.
     edges=cv2.Canny(th,50,150,apertureSize=5)
     # Combines line sections. Shape must be bigger than Blur kernel size. Defines nearest distance between two independent lines.
-    closed_edges=cv2.morphologyEx(edges, cv2.MORPH_GRADIENT, np.ones((4,4),np.uint8))
+    closed_edges=cv2.morphologyEx(edges, cv2.MORPH_GRADIENT, np.ones((sizes[2],sizes[2]),np.uint8))
     return closed_edges, th
 
-def calculation(img_path:Path|str,sample_width:int,res:float) ->tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+def calculation(img_path:Path|str,sample_width:int,res:float,scale:int) ->tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """
         Calculating Coating thickness by measure the distance between the center contour (skelet) and the edge.
     """
     #Import image
     gray = cv2.imread(img_path, cv2.IMREAD_GRAYSCALE)
-    edge, coating =edges_and_areas(gray)
+    edge, coating =edges_and_areas(gray,scale)
 
     #divide in smaller sections
     # for small structures with wide openings more than 15 is inadvisable

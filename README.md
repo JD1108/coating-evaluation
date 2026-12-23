@@ -1,4 +1,4 @@
-# coating-evaluation v0.1.0
+# coating-evaluation v0.1.1
 
 
 A Python library for evaluating coating thickness on high contrast grayscale images.
