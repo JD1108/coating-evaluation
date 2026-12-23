@@ -9,7 +9,7 @@ Public API:
 - evaluation: Evaluate and visualize coating thickness results.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 from .evaluation import evaluation
 from .calculation import edges_and_areas,calculation

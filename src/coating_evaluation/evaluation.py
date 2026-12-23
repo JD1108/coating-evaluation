@@ -9,6 +9,7 @@ def evaluation(output_dir:Path,calc_mean:np.ndarray,width:int,stem:str,ref_path:
     """
 
     #Load reference
+    ref_mean=None
     if ref_path is not None:
         refs=list(ref_path.glob(f"*{stem}*.csv"))
         if not refs:
