@@ -126,7 +126,7 @@ def main():
     # Set scaling factor
     scale=1
     if args.scale:
-        scale=args.scale
+        scale=int(args.scale)
 
     #Calculation for all images
     for img_path in img_list:
@@ -134,7 +134,7 @@ def main():
         width=get_width(img_path.stem)
         res=resolution.get(img_path.stem.lower())
         if not res is None:
-            gray, coating, skel, means, stds=calculation(img_path,width,res)
+            gray, coating, skel, means, stds=calculation(img_path,width,res,scale)
         else:
             raise ValueError(f"Resolution for {img_path} does not exist")
 
